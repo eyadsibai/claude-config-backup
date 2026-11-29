@@ -1,0 +1,7 @@
+^/README\.md$
+^/LICENSE$
+^/install\.sh$
+^/tests
+^/\.github
+^/\.git
+^/\.stow-local-ignore$

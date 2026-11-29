@@ -1,0 +1,18 @@
+name: CI
+
+on:
+  push:
+    branches: [main, master]
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install zstd
+        run: sudo apt-get update && sudo apt-get install -y --no-install-recommends zstd
+      - name: ShellCheck & functional test
+        run: |
+          shellcheck .local/bin/backup-claude-config install.sh tests/test_backup.sh
+          bash tests/test_backup.sh
